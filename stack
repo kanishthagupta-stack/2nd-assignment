@@ -1,0 +1,166 @@
+#include<stdio.h>
+#include#stdlib.h>
+#define MAX 10
+int stack[MAX], top1 = -1, top2 = MAX;
+void push_stack1(int value){
+    if(top1 == top2-1)
+    printf{"\nStack overflow. cannot push data in stack-1\n"};
+    else{
+        stack[++top1] = value;
+        printf("\nPushed %d into a stack-1\n", value);
+    }
+
+}
+void push_stack2(int value){
+
+    if(top1 == top2-1)
+    printf{"\nStack overflow. cannot push data in stack-2\n"};
+   else{
+    stack[--top2] = value;
+    printf("\nPushed %d into a stack-2\n", value);
+   }
+
+}
+int pop_stack1(){
+    if(top1 == -1){
+        printf{"\nStack-1 underflow. Cannot pop from entry stack\n"};
+        return -1;
+    }
+    else{
+        int val = stack[top1];
+        top1--;
+        return val;
+    }
+}
+
+int pop_stack2(){
+    if(top2 == MAX){
+        printf{"\nStack-2 underflow. Cannot pop from entry stack\n"};
+        return -1;
+    }
+    else{
+        int val = stack[top2];
+        top2++;
+        return val;
+    }
+}
+
+int peek_stack1(){
+    if(top1 == -1){
+        printf{"\nStack-1 underflow. Cannot pop from entry stack\n"};
+        return -1;
+
+    }
+    else{
+        return stack[top1];
+    }
+}
+int peek_stack2(){
+    if(top2 == MAX){
+        printf{"\nStack-2 underflow. Cannot pop from entry stack\n"};
+        return -1;
+
+    }
+    else{
+        return stack[top2];
+    }
+}
+void display_stack1(){
+    if(top1 == -1)
+        printf("\nstack-1 is empty\n");
+        else{
+            for(int i = top1; i>=0; i--){
+                printf("\t%d\n, stack[i]");
+            }
+    }
+}
+void display_stack2(){
+    if(top2 == MAX)
+    printf("\nstack-1 is empty\n");
+else{
+    for(int i = top2; i<MAX; i++){
+         printf("\t%d\n, stack[i]");
+    }
+}
+}
+
+int main(){
+    int choice, val, res, num;
+    while(1){
+        printf("1.Push\n");
+        printf("2.Pop\n");
+        printf("3.Peek\n");
+        printf("4.Display stack-1\n");
+        printf("5.Display stack-2\n");
+        printf("6. Exit\n");
+        printf("Enter choice");
+        scanf("%d", &choice);
+        switch(choice){
+            case 1:
+            printf("Enter stack number(1-2):");
+            scanf("%d",&num);
+            printf("Enter value");
+            scanf("%d", &val);
+            if(num == 1)
+            push_stack1(val);
+        else if(num == 2)
+        push_stack2(val);
+    else
+    printf("\nInvalid stack number\n");
+    break;
+    case 2:
+    printf("Enter stack number(1-2):");
+    scanf("%d",&num);
+    if(num == 1){
+        res = pop_stack1();
+        if(res != -1)
+        printf("\n%d pop from stack-1\n", res);
+    }
+    else if(num ==2){
+        res = pop_stack2();
+        if(res != -1)
+        printf("\n%d pop from stack-2\n", res);
+    }
+    else
+    printf("\nInvalid stack number");
+break;
+case 3:
+printf("Enter stack number(1-2):");
+scanf("%d",&num);
+ if(num == 1){
+     res = pop_stack1();
+     if(res != -1)
+     printf("\n%d available at top of the stack-1\n", res);
+ }
+ else if(num ==2){
+        res = pop_stack2();
+        if(res != -1)
+        printf("\n%d available at top of the stack-2\n", res);
+    }
+    else
+     printf("\nInvalid stack number");
+    break;
+    case 4:
+    display_stack1();
+    break;
+    case 5:
+    display_stack2();
+    break;
+    case 6:
+    exit(0);
+    break;
+    default:
+    printf("\nInvalid choice !!!!\n");
+        }
+        printf("\n");
+    }
+
+    return 0;
+    
+}
+
+Kanishtha Gupta
+Section A1
+2025A6R056
+Department of Computer Science and Engineering (AI&ML)
+Model Institute of Engineering and Technology,J&K
